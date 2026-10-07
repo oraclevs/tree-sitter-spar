@@ -230,11 +230,28 @@ fn f() -> int { ~ echo hi; return 0; };
 Shell marker in ShellResult function
 ================================================================================
 
-function f() -> ShellResult<int, str> { ~ echo hi; return ok(value: 0); };
+fn f() -> ShellResult<int, str> { ~ echo hi; return ok(value: 0); };
 
 --------------------------------------------------------------------------------
 
-(source_file)
+(source_file
+  (function_decl
+    (identifier)
+    (named_type
+      (identifier)
+      (type_arguments
+        (scalar_type)
+        (scalar_type)))
+    (block
+      (shell_stmt
+        (shell_word)
+        (shell_word))
+      (return_stmt
+        (fn_call
+          (identifier)
+          (named_argument
+            (identifier)
+            (integer_literal)))))))
 
 ================================================================================
 Shell marker last statement without semicolon
