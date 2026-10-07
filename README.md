@@ -13,6 +13,8 @@ Tree-sitter is a parser generator that produces fast, incremental, error-toleran
 - **Auto-indent** rules via `queries/indents.scm`
 - **Scope tracking** via `queries/locals.scm` (used by editors for rename and reference lookup)
 
+- **`~ cmd args;` shell statements** inside function bodies. The `;` may be omitted only on the last statement before `}`. Bare commands (without `~`) in `ShellResult` functions are not supported by this grammar: tree-sitter cannot know the function's return type, so use the `~` marker.
+
 ---
 
 ## Building from source

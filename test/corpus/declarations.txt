@@ -225,3 +225,74 @@ fn f() -> int { ~ echo hi; return 0; };
         (shell_word))
       (return_stmt
         (integer_literal)))))
+
+================================================================================
+Shell marker in ShellResult function
+================================================================================
+
+function f() -> ShellResult<int, str> { ~ echo hi; return ok(value: 0); };
+
+--------------------------------------------------------------------------------
+
+(source_file)
+
+================================================================================
+Shell marker last statement without semicolon
+================================================================================
+
+fn f() -> int { ~ ls };
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_decl
+    (identifier)
+    (scalar_type)
+    (block
+      (shell_stmt
+        (shell_word)))))
+
+================================================================================
+Shell marker with quoted semicolon and spaces
+================================================================================
+
+fn f() -> int { ~ echo "a;b"; ~ echo 'x y'; return 0; };
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_decl
+    (identifier)
+    (scalar_type)
+    (block
+      (shell_stmt
+        (shell_word)
+        (shell_word))
+      (shell_stmt
+        (shell_word)
+        (shell_word))
+      (return_stmt
+        (integer_literal)))))
+
+================================================================================
+Shell marker one-liner block
+================================================================================
+
+fn f() -> int { ~ ls };
+fn g() -> int { return 0; };
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_decl
+    (identifier)
+    (scalar_type)
+    (block
+      (shell_stmt
+        (shell_word))))
+  (function_decl
+    (identifier)
+    (scalar_type)
+    (block
+      (return_stmt
+        (integer_literal)))))

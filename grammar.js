@@ -89,11 +89,19 @@ module.exports = grammar({
       seq($.identifier, ':', $._type, optional(seq('=', $._expr)))),
     tuple_binding: $ => seq('var', '(', $.identifier, ',', $.identifier,
       repeat(seq(',', $.identifier)), optional(','), ')', optional(seq(':', $._type)), '=', $._expr, ';'),
-    block: $ => seq('{', repeat(choice($.var_decl, $.tuple_binding, $.return_stmt, $.shell_stmt, $.expression_stmt)), '}'),
+    block: $ => seq('{', repeat(choice($.var_decl, $.tuple_binding, $.return_stmt, $.shell_stmt, $.expression_stmt)),
+      optional(alias($._shell_stmt_last, $.shell_stmt)), '}'),
     return_stmt: $ => seq('return', optional($._expr), ';'),
     // `~ cmd args;` runs a shell command; the marker is `~` followed by whitespace.
+    // The `;` may be omitted only for the last statement before `}`: the grammar
+    // has no newline-sensitive scanner, so a `~` statement that is followed by
+    // another statement needs its `;`. Quoted strings (with spaces or `;`) stay
+    // inside one word. Bare commands (no `~`) in a function returning
+    // `ShellResult<T, E>` are NOT supported here: tree-sitter cannot know the
+    // return-type context, so write the `~` marker for tree-sitter highlighting.
     shell_stmt: $ => seq('~', repeat1($.shell_word), ';'),
-    shell_word: $ => token(prec(-1, /[^\s;]+/)),
+    _shell_stmt_last: $ => seq('~', repeat1($.shell_word)),
+    shell_word: $ => token(prec(-1, /("[^"]*"|'[^']*'|[^\s;"'}])+/)),
     expression_stmt: $ => seq($._expr, ';'),
     impl_decl: $ => seq('impl', optional($.type_parameters), $._type, '{', repeat($.function_decl), '}', ';'),
 
