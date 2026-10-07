@@ -206,3 +206,22 @@ import { add } from "./math.spar";
       (identifier))
     path: (string
       (string_content))))
+
+================================================================================
+Shell marker statement
+================================================================================
+
+fn f() -> int { ~ echo hi; return 0; };
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_decl
+    (identifier)
+    (scalar_type)
+    (block
+      (shell_stmt
+        (shell_word)
+        (shell_word))
+      (return_stmt
+        (integer_literal)))))

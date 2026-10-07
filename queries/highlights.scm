@@ -95,3 +95,7 @@
 "."  @punctuation.delimiter
 "="  @operator
 "::" @operator
+
+; `~ cmd args;` shell statement
+(shell_stmt "~" @keyword)
+(shell_word) @string.special

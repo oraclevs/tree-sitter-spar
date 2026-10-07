@@ -89,8 +89,11 @@ module.exports = grammar({
       seq($.identifier, ':', $._type, optional(seq('=', $._expr)))),
     tuple_binding: $ => seq('var', '(', $.identifier, ',', $.identifier,
       repeat(seq(',', $.identifier)), optional(','), ')', optional(seq(':', $._type)), '=', $._expr, ';'),
-    block: $ => seq('{', repeat(choice($.var_decl, $.tuple_binding, $.return_stmt, $.expression_stmt)), '}'),
+    block: $ => seq('{', repeat(choice($.var_decl, $.tuple_binding, $.return_stmt, $.shell_stmt, $.expression_stmt)), '}'),
     return_stmt: $ => seq('return', optional($._expr), ';'),
+    // `~ cmd args;` runs a shell command; the marker is `~` followed by whitespace.
+    shell_stmt: $ => seq('~', repeat1($.shell_word), ';'),
+    shell_word: $ => token(prec(-1, /[^\s;]+/)),
     expression_stmt: $ => seq($._expr, ';'),
     impl_decl: $ => seq('impl', optional($.type_parameters), $._type, '{', repeat($.function_decl), '}', ';'),
 
