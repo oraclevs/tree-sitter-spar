@@ -13,10 +13,29 @@ var port: int = 3000;
     value: (integer_literal)))
 
 ================================================================================
+i64 and f64 aliases
+================================================================================
+
+var count: i64 = 42;
+var ratio: f64 = 0.5;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (var_decl
+    name: (identifier)
+    type: (scalar_type)
+    value: (integer_literal))
+  (var_decl
+    name: (identifier)
+    type: (scalar_type)
+    value: (float_literal)))
+
+================================================================================
 Exported var declaration
 ================================================================================
 
-export var version: str = "1.0.0";
+export var version: string = "1.0.0";
 
 --------------------------------------------------------------------------------
 
@@ -84,7 +103,7 @@ var tags: List<Any> = [2026, "prod", true];
 Optional list default
 ================================================================================
 
-var labels: Option<List<str>> = none();
+var labels: Option<List<string>> = none();
 
 --------------------------------------------------------------------------------
 
@@ -105,27 +124,25 @@ var labels: Option<List<str>> = none();
 Import without alias
 ================================================================================
 
-import "base.spar";
+use mod base;
 
 --------------------------------------------------------------------------------
 
 (source_file
   (import_decl
-    path: (string
-      (string_content))))
+    path: (import_name)))
 
 ================================================================================
 Import with alias
 ================================================================================
 
-import "config/base.spar" as config;
+use mod config::base as config;
 
 --------------------------------------------------------------------------------
 
 (source_file
   (import_decl
-    path: (string
-      (string_content))
+    path: (import_name)
     alias: (identifier)))
 
 ================================================================================
@@ -165,7 +182,7 @@ var ratio: float = 3.14;
 String list var
 ================================================================================
 
-var paths: List<str> = ["src/email", "src/out_mail"];
+var paths: List<string> = ["src/email", "src/out_mail"];
 
 --------------------------------------------------------------------------------
 
@@ -186,23 +203,126 @@ var paths: List<str> = ["src/email", "src/out_mail"];
 Named whole and selective imports
 ================================================================================
 
-import fastMath;
-import pkg http/client as client;
-import { add } from "./math.spar";
+use mod fastMath;
+use pkg http::client as client;
+use mod math::{add};
 
 --------------------------------------------------------------------------------
 
 (source_file
   (import_decl
-    path: (import_name
-      (identifier)))
+    path: (import_name))
   (import_decl
-    path: (import_name
-      (identifier)
-      (identifier))
+    path: (import_name)
     alias: (identifier))
   (import_decl
+    path: (import_name)
     (import_item
-      (identifier))
-    path: (string
-      (string_content))))
+      (identifier))))
+
+================================================================================
+Shell marker statement
+================================================================================
+
+fn f() -> int { ~ echo hi; return 0; };
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_decl
+    (identifier)
+    (scalar_type)
+    (block
+      (shell_stmt
+        (shell_word)
+        (shell_word))
+      (return_stmt
+        (integer_literal)))))
+
+================================================================================
+Shell marker in ShellResult function
+================================================================================
+
+fn f() -> ShellResult<int, string> { ~ echo hi; return ok(value: 0); };
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_decl
+    (identifier)
+    (named_type
+      (identifier)
+      (type_arguments
+        (scalar_type)
+        (scalar_type)))
+    (block
+      (shell_stmt
+        (shell_word)
+        (shell_word))
+      (return_stmt
+        (fn_call
+          (identifier)
+          (named_argument
+            (identifier)
+            (integer_literal)))))))
+
+================================================================================
+Shell marker last statement without semicolon
+================================================================================
+
+fn f() -> int { ~ ls };
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_decl
+    (identifier)
+    (scalar_type)
+    (block
+      (shell_stmt
+        (shell_word)))))
+
+================================================================================
+Shell marker with quoted semicolon and spaces
+================================================================================
+
+fn f() -> int { ~ echo "a;b"; ~ echo 'x y'; return 0; };
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_decl
+    (identifier)
+    (scalar_type)
+    (block
+      (shell_stmt
+        (shell_word)
+        (shell_word))
+      (shell_stmt
+        (shell_word)
+        (shell_word))
+      (return_stmt
+        (integer_literal)))))
+
+================================================================================
+Shell marker one-liner block
+================================================================================
+
+fn f() -> int { ~ ls };
+fn g() -> int { return 0; };
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (function_decl
+    (identifier)
+    (scalar_type)
+    (block
+      (shell_stmt
+        (shell_word))))
+  (function_decl
+    (identifier)
+    (scalar_type)
+    (block
+      (return_stmt
+        (integer_literal)))))

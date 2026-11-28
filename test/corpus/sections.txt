@@ -29,7 +29,7 @@ export struct Defaults { workers: int = 4; };
 ================================================================================
 Nested named field
 ================================================================================
-struct Dependencies { version: str; }; struct Package { dependencies: Dependencies = Dependencies(version: "1.0"); };
+struct Dependencies { version: string; }; struct Package { dependencies: Dependencies = Dependencies(version: "1.0"); };
 --------------------------------------------------------------------------------
 
 (source_file
@@ -76,7 +76,7 @@ struct Server { port: int; }; var mut server: Server = Server(port: 9000);
 ================================================================================
 Required Option field
 ================================================================================
-struct Response { header: Option<str>; };
+struct Response { header: Option<string>; };
 --------------------------------------------------------------------------------
 
 (source_file
@@ -92,7 +92,7 @@ struct Response { header: Option<str>; };
 ================================================================================
 Default Option field
 ================================================================================
-struct Response { header: Option<str> = none(); };
+struct Response { header: Option<string> = none(); };
 --------------------------------------------------------------------------------
 
 (source_file

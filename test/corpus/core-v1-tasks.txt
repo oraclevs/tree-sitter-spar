@@ -1,0 +1,71 @@
+================================================================================
+Parameterized task dependency
+================================================================================
+
+task Default(name: string = "dev") {
+    run { echo 'Am First'; };
+};
+task StartUp {
+    dependsOn: [Default(name: "prod")];
+    run { echo 'i have started'; };
+};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (task_decl
+    (identifier)
+    (parameter
+      (identifier)
+      (scalar_type)
+      (string
+        (string_content)))
+    (task_run
+      (task_command
+        (shell_word)
+        (shell_word))))
+  (task_decl
+    (identifier)
+    (task_dependencies
+      (task_dependency
+        (identifier)
+        (task_argument
+          (identifier)
+          (string
+            (string_content)))))
+    (task_run
+      (task_command
+        (shell_word)
+        (shell_word)))))
+
+================================================================================
+Pure parameter expression in task dependency
+================================================================================
+
+task Loop(n: int = 0) {
+    dependsOn: [Loop(n: n + 1)];
+    run { echo loop; };
+};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (task_decl
+    (identifier)
+    (parameter
+      (identifier)
+      (scalar_type)
+      (integer_literal))
+    (task_dependencies
+      (task_dependency
+        (identifier)
+        (task_argument
+          (identifier)
+          (binary_expr
+            (namespace_ref
+              (identifier))
+            (integer_literal)))))
+    (task_run
+      (task_command
+        (shell_word)
+        (shell_word)))))
