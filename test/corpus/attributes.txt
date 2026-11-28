@@ -1,26 +1,25 @@
 ==================
-emit attribute on a var
+file environment attribute
 ==================
 
-#[emit]
-var version: str = "1";
+#![no_env]
+var version: string = "1";
 
 ---
 
 (source_file
+  (file_attribute)
   (var_decl
-    (attribute
-      (identifier))
     (identifier)
     (scalar_type)
     (string
       (string_content))))
 
 ==================
-emit attribute on a section
+file dotenv attribute
 ==================
 
-#[emit]
+#![LoadEnv]
 struct Server {
   port: int = 1;
 };
@@ -28,9 +27,8 @@ struct Server {
 ---
 
 (source_file
+  (file_attribute)
   (struct_decl
-    (attribute
-      (identifier))
     (identifier)
     (field_decl
       (identifier)

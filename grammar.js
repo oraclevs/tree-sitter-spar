@@ -23,17 +23,23 @@ module.exports = grammar({
     // TOP LEVEL
     // ═══════════════════════════════════════════════════════
 
-    source_file: $ => repeat($._top_level_item),
+    source_file: $ => seq(optional($.shebang), repeat($.file_attribute), repeat($._top_level_item)),
+
+    shebang: $ => token(seq('#!/', /[^\n]*/)),
+    file_attribute: $ => seq('#![', choice('no_env', 'LoadEnv'),
+      optional(seq('(', 'path', ':', $.string, ')')), ']'),
 
     _top_level_item: $ => choice(
       $.import_decl,
       $.var_decl,
       $.struct_decl,
+      $.trait_decl,
       $.function_decl,
       $.impl_decl,
+      $.task_decl,
     ),
 
-    // `#[emit]` — attribute on the next top-level var or section.
+    // Item attributes are parsed structurally; the compiler validates names.
     attribute: $ => seq('#[', field('name', $.identifier), ']'),
 
     // ═══════════════════════════════════════════════════════
@@ -52,12 +58,13 @@ module.exports = grammar({
     // IMPORTS
     // ═══════════════════════════════════════════════════════
 
-    import_decl: $ => seq('import', optional('pkg'), choice(
-      seq(field('path', $.string), optional(seq('as', field('alias', $.identifier)))),
-      seq(field('path', $.import_name), optional(seq('as', field('alias', $.identifier)))),
-      seq('{', commaSep1($.import_item), '}', 'from', field('path', $.string))
-    ), ';'),
-    import_name: $ => seq($.identifier, repeat(seq('/', $.identifier))),
+    import_decl: $ => seq('use', choice('pkg', 'mod'), field('path', $.import_name),
+      optional(choice(
+        seq('as', field('alias', $.identifier)),
+        seq('::', '{', commaSep1($.import_item), '}'),
+        seq('::', '*')
+      )), ';'),
+    import_name: $ => token(/[a-zA-Z_][a-zA-Z0-9_]*(::[a-zA-Z_][a-zA-Z0-9_]*)*/),
     import_item: $ => seq($.identifier, optional(seq('as', $.identifier))),
 
     // ═══════════════════════════════════════════════════════
@@ -78,11 +85,16 @@ module.exports = grammar({
     struct_decl: $ => seq(repeat($.attribute), optional(choice('export', 'private')),
       'struct', field('name', $.identifier), optional($.type_parameters),
       '{', repeat($.field_decl), '}', ';'),
+    trait_decl: $ => seq(optional('export'), 'trait', field('name', $.identifier),
+      '{', repeat($.trait_method_decl), '}', ';'),
+    trait_method_decl: $ => seq(optional('async'), choice('fn', 'function'),
+      field('name', $.identifier), '(', optional(commaSep1($.parameter)), ')',
+      '->', $._type, ';'),
     type_parameters: $ => seq('<', commaSep1($.identifier), '>'),
     type_arguments: $ => seq('<', commaSep1($._type), '>'),
     field_decl: $ => seq(field('name', $.identifier), ':', field('type', $._type),
       optional(seq('=', field('value', $._expr))), ';'),
-    function_decl: $ => seq(optional('private'), optional('async'), 'fn',
+    function_decl: $ => seq(optional('private'), optional('async'), choice('fn', 'function'),
       field('name', $.identifier), optional($.type_parameters), '(', optional(commaSep1($.parameter)), ')',
       optional(seq('->', $._type)), $.block, ';'),
     parameter: $ => choice(seq(optional('mut'), 'self'),
@@ -103,7 +115,20 @@ module.exports = grammar({
     _shell_stmt_last: $ => seq('~', repeat1($.shell_word)),
     shell_word: $ => token(prec(-1, /("[^"]*"|'[^']*'|[^\s;"'}])+/)),
     expression_stmt: $ => seq($._expr, ';'),
-    impl_decl: $ => seq('impl', optional($.type_parameters), $._type, '{', repeat($.function_decl), '}', ';'),
+    impl_decl: $ => seq('impl', optional($.type_parameters),
+      optional(seq(field('trait', $._type), 'for')),
+      field('target', $._type), '{', repeat($.function_decl), '}', ';'),
+
+    task_decl: $ => seq('task', field('name', $.identifier),
+      optional(seq('(', optional(commaSep1($.parameter)), ')')),
+      '{', repeat(choice($.task_dependencies, $.task_run)), '}', ';'),
+    task_dependencies: $ => seq('dependsOn', ':', '[',
+      optional(commaSep1($.task_dependency)), ']', ';'),
+    task_dependency: $ => seq(field('name', $.identifier),
+      optional(seq('(', optional(commaSep1($.task_argument)), ')'))),
+    task_argument: $ => seq(field('name', $.identifier), ':', field('value', $._expr)),
+    task_run: $ => seq('run', '{', repeat($.task_command), '}', ';'),
+    task_command: $ => seq(repeat1(choice($.shell_word, $.string)), ';'),
 
     // ═══════════════════════════════════════════════════════
     // TYPES
@@ -116,13 +141,15 @@ module.exports = grammar({
     ),
 
     scalar_type: $ => choice(
-      'str',
+      'string',
       'int',
+      'i64',
       'float',
+      'f64',
       'bool', 'void', 'Any', 'Record',
     ),
 
-    named_type: $ => seq($.identifier, optional($.type_arguments)),
+    named_type: $ => seq($.identifier, repeat(seq('::', $.identifier)), optional($.type_arguments)),
 
     tuple_type: $ => seq('(', $._type, ',', $._type, repeat(seq(',', $._type)), optional(','), ')'),
 

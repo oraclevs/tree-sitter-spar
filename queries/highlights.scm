@@ -2,9 +2,10 @@
 
 "var"     @keyword
 "export"  @keyword.modifier
-"import"  @keyword.import
+"use"     @keyword.import
+["pkg" "mod"] @keyword
 "as"      @keyword
-["struct" "fn" "impl" "return" "mut" "async"] @keyword
+["struct" "trait" "fn" "function" "impl" "for" "return" "mut" "async"] @keyword
 
 ; ─── Type keywords ───────────────────────────────────────────────────────────
 
@@ -42,11 +43,12 @@
 
 ; ─── Import path ─────────────────────────────────────────────────────────────
 
-(import_decl path: (string) @string.special)
 (import_decl path: (import_name) @namespace)
 (import_decl alias: (identifier) @namespace)
 
 (struct_decl name: (identifier) @type)
+(trait_decl name: (identifier) @type)
+(trait_method_decl name: (identifier) @function)
 (named_type (identifier) @type)
 (type_parameters (identifier) @type.parameter)
 (function_decl name: (identifier) @function)
