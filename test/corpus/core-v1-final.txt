@@ -1,0 +1,54 @@
+================================================================================
+Final V1 const functions, private fields, and empty structs
+================================================================================
+
+export struct Marker;
+export struct Point { private secret: int; x: int; };
+const ORIGIN: int = 1;
+export const fn plus(value: int) -> int { return value + ORIGIN; };
+impl Point { #[constructor] export const fn init(mut self, x: int) -> void { return; }; };
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (struct_decl
+    (identifier))
+  (struct_decl
+    (identifier)
+    (field_decl
+      (identifier)
+      (scalar_type))
+    (field_decl
+      (identifier)
+      (scalar_type)))
+  (var_decl
+    (identifier)
+    (scalar_type)
+    (integer_literal))
+  (function_decl
+    (identifier)
+    (parameter
+      (identifier)
+      (scalar_type))
+    (scalar_type)
+    (block
+      (return_stmt
+        (binary_expr
+          (namespace_ref
+            (identifier))
+          (namespace_ref
+            (identifier))))))
+  (impl_decl
+    (named_type
+      (identifier))
+    (function_decl
+      (attribute
+        (identifier))
+      (identifier)
+      (parameter)
+      (parameter
+        (identifier)
+        (scalar_type))
+      (scalar_type)
+      (block
+        (return_stmt)))))

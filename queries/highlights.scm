@@ -1,11 +1,12 @@
 ; ─── Keywords ────────────────────────────────────────────────────────────────
 
 "var"     @keyword
+"const"   @keyword
 "export"  @keyword.modifier
 "use"     @keyword.import
 ["pkg" "mod"] @keyword
 "as"      @keyword
-["struct" "trait" "fn" "function" "impl" "for" "return" "mut" "async"] @keyword
+["struct" "trait" "fn" "function" "impl" "for" "return" "mut" "async" "private"] @keyword
 
 ; ─── Type keywords ───────────────────────────────────────────────────────────
 
