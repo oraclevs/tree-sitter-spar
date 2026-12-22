@@ -2,7 +2,7 @@
 
 Tree-sitter grammar and editor queries for [Spar](https://github.com/oraclevs/spar) source files. This repository supplies parsing, highlighting, indentation, and local-scope queries. Semantic checks and language intelligence come from [spar-ls](https://github.com/oraclevs/spar-ls).
 
-Current beta grammar covers the checked corpus for imports, structs, traits, tasks, attributes, expressions, and native shell statements. Grammar coverage is not a promise that every compiler feature or error recovery case is complete. The compiler defines language semantics.
+The beta grammar is checked against Spar 0.6.4-beta.1 source. Its corpus covers imports, structs, traits, tasks, attributes, expressions, and native shell statements. Grammar coverage is not a promise that every compiler feature or error recovery case is complete. The compiler defines language semantics.
 
 ## Build and test
 
