@@ -1,0 +1,37 @@
+==================
+file environment attribute
+==================
+
+#![no_env]
+fn main() -> int { return 0; };
+
+---
+
+(source_file
+  (file_attribute)
+  (function_decl
+    name: (identifier)
+    (scalar_type)
+    (block
+      (return_stmt
+        (integer_literal)))))
+
+==================
+file dotenv attribute with path
+==================
+
+#![LoadEnv(path:".env.local")]
+fn main() -> int { return 0; };
+
+---
+
+(source_file
+  (file_attribute
+    (string
+      (string_content)))
+  (function_decl
+    name: (identifier)
+    (scalar_type)
+    (block
+      (return_stmt
+        (integer_literal)))))

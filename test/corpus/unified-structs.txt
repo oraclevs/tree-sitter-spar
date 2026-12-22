@@ -1,7 +1,7 @@
 ================================================================================
 Generic typed struct and named constructor
 ================================================================================
-struct Box<T> { value: T; note: Option<str> = none(); };
+struct Box<T> { value: T; note: Option<string> = none(); };
 fn main() -> int { var box: Box<int> = Box<int>(value: 9); return box.value; };
 --------------------------------------------------------------------------------
 
@@ -48,7 +48,7 @@ fn main() -> int { var box: Box<int> = Box<int>(value: 9); return box.value; };
 ================================================================================
 Required fields and struct methods
 ================================================================================
-export struct User { name: str; age: int = 0; };
+export struct User { name: string; age: int = 0; };
 impl User { fn ageOf(self) -> int { return self.age; }; };
 --------------------------------------------------------------------------------
 

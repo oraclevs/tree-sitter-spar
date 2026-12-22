@@ -1,7 +1,7 @@
 {
   "name": "tree-sitter-spar",
   "version": "0.1.0",
-  "description": "Tree-sitter grammar for the Spar configuration language (.spar files)",
+  "description": "Tree-sitter grammar for the Spar programming language (.spar files)",
   "license": "MIT",
   "repository": {
     "type": "git",

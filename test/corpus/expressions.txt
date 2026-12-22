@@ -66,7 +66,7 @@ var half: float = 10 / 2;
 Fallback operator
 ================================================================================
 
-var mode: str = env(name: "APP_MODE") ?? "dev";
+var mode: string = env(name: "APP_MODE") ?? "dev";
 
 --------------------------------------------------------------------------------
 
@@ -104,7 +104,7 @@ var x: int = global::port;
 Namespace reference — three segments
 ================================================================================
 
-var url: str = global::database::host;
+var url: string = global::database::host;
 
 --------------------------------------------------------------------------------
 
@@ -121,7 +121,7 @@ var url: str = global::database::host;
 Function call — env()
 ================================================================================
 
-var mode: str = env(name: "APP_MODE");
+var mode: string = env(name: "APP_MODE");
 
 --------------------------------------------------------------------------------
 
@@ -158,7 +158,7 @@ Local namespace reference — single segment
 ================================================================================
 
 struct server {
-  bind: str = global::bind;
+  bind: string = global::bind;
 };
 
 --------------------------------------------------------------------------------

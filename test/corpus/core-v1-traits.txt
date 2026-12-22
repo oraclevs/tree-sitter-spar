@@ -1,0 +1,41 @@
+================================================================================
+Trait declaration and static implementation
+================================================================================
+
+trait Describe {
+    function describe(self) -> string;
+};
+struct User { name: string; };
+impl Describe for User {
+    function describe(self) -> string { return self.name; };
+};
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (trait_decl
+    (identifier)
+    (trait_method_decl
+      (identifier)
+      (parameter)
+      (scalar_type)))
+  (struct_decl
+    (identifier)
+    (field_decl
+      (identifier)
+      (scalar_type)))
+  (impl_decl
+    (named_type
+      (identifier))
+    (named_type
+      (identifier))
+    (function_decl
+      (identifier)
+      (parameter)
+      (scalar_type)
+      (block
+        (return_stmt
+          (field_access
+            (namespace_ref
+              (identifier))
+            (identifier)))))))

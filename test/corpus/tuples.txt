@@ -3,7 +3,7 @@ Tuple type, literal, and local binding
 ================================================================================
 
 fn main() -> int {
-  var pair: (int, str) = (42, "ok");
+  var pair: (int, string) = (42, "ok");
   var (code, label) = pair;
   return code;
 };

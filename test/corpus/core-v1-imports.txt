@@ -1,0 +1,66 @@
+================================================================================
+Canonical package and local imports
+================================================================================
+
+use pkg std::fs::{readText, writeText};
+use pkg std::path::join;
+use pkg http::Client;
+use pkg jet::*;
+use mod models as md;
+use mod utils::{sortFiles, groupFiles as gp};
+use mod models::User;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (import_decl
+    (import_name)
+    (import_item
+      (identifier))
+    (import_item
+      (identifier)))
+  (import_decl
+    (import_name))
+  (import_decl
+    (import_name))
+  (import_decl
+    (import_name))
+  (import_decl
+    (import_name)
+    (identifier))
+  (import_decl
+    (import_name)
+    (import_item
+      (identifier))
+    (import_item
+      (identifier)
+      (identifier)))
+  (import_decl
+    (import_name)))
+
+================================================================================
+Rooted and nested local imports
+================================================================================
+
+use mod app::shared::config;
+use mod app::src::controllers::db as database;
+use mod self::helpers::*;
+use mod super::main::{value};
+use mod controllers::db;
+
+--------------------------------------------------------------------------------
+
+(source_file
+  (import_decl
+    (import_name))
+  (import_decl
+    (import_name)
+    (identifier))
+  (import_decl
+    (import_name))
+  (import_decl
+    (import_name)
+    (import_item
+      (identifier)))
+  (import_decl
+    (import_name)))
